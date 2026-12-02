@@ -78,5 +78,19 @@ def janken_play():
                            is_win=is_win)
 
 
+# 4. 占いアプリの入力フォーム
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+# 5. 占いデータ送信先と占い結果表示画面（中身は次のステップで作る）
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name", "")
+    birthday = request.form.get("birthday", "")
+    return "受け取りました：名前={}，生年月日={}".format(name, birthday)
+
+
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8888, debug=True)
