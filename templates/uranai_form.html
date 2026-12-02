@@ -4,22 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>今日の運勢占い</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 <body>
   <main>
-    <h1>今日の運勢占い</h1>
+    <h1>🔮 今日の運勢占い</h1>
     <form action="/uranai/play" method="POST">
       <p>
-        <label for="name">名前：</label>
+        <label for="name">名前</label>
         <input type="text" id="name" name="name">
       </p>
       <p>
-        <label for="birthday">生年月日：</label>
+        <label for="birthday">生年月日</label>
         <input type="date" id="birthday" name="birthday">
       </p>
       <button type="submit">占う</button>
     </form>
-    <p><a href="/">トップへ戻る</a></p>
+    <p style="margin-top: 1.5rem;"><a href="/">トップへ戻る</a></p>
   </main>
 </body>
 </html>
