@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今日の運勢占い - 結果</title>
+</head>
+<body>
+  <main>
+    <h1>占い結果</h1>
+    {% if name %}
+    <p>{{ name }} さんの今日の運勢は…</p>
+    {% endif %}
+    <h2>{{ rank }} / 5</h2>
+    <p>{{ message }}</p>
+    <p><a href="/uranai">もう一度占う</a></p>
+  </main>
+</body>
+</html>

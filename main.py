@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+from datetime import datetime  # 日付を扱うためのライブラリ
 import random  # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
@@ -84,12 +85,50 @@ def uranai():
     return render_template('uranai_form.html')
 
 
-# 5. 占いデータ送信先と占い結果表示画面（中身は次のステップで作る）
+# 占い結果（1〜5）ごとのメッセージ
+URANAI_MESSAGES = {
+    5: "絶好調！思い切ってチャレンジすると良い結果が出そうです。",
+    4: "好調です。人と話すとうれしいことがありそうです。",
+    3: "まずまずの一日。いつもどおりのペースで進めましょう。",
+    2: "少しつまずきやすい日。確認を丁寧にすると安心です。",
+    1: "今日はゆっくり休むのが吉。早めに寝ましょう。",
+}
+
+
+# 5. 占いデータ送信先と占い結果表示画面
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
-    name = request.form.get("name", "")
-    birthday = request.form.get("birthday", "")
-    return "受け取りました：名前={}，生年月日={}".format(name, birthday)
+    # 名前を受け取る（前後の空白は取り除く）
+    name = request.form.get("name", "").strip()
+    # 生年月日を受け取る（"2005-04-01" のような文字列）
+    birthday_str = request.form.get("birthday", "")
+
+    # 入力不備のチェック
+    try:
+        if not name:
+            raise ValueError("名前が未入力")
+        # 日付に変換できなければ ValueError になる（未入力の場合も同じ）
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+    except ValueError:
+        return render_template('uranai_play.html',
+                               name=name,
+                               rank=1,
+                               message="入力不備で占えませんでした")
+
+    # 今日の日付と生年月日を yyyyMMdd の数字にする
+    today_int = int(datetime.now().strftime("%Y%m%d"))
+    birth_int = int(birth_date.strftime("%Y%m%d"))
+
+    # 計算：|今日 - 生年月日| × 名前の文字数 を 5 で割った余りを番号として使う
+    results_table = [5, 1, 3, 2, 4]
+    diff = abs(today_int - birth_int)
+    index = (diff * len(name)) % 5
+    rank = results_table[index]
+
+    return render_template('uranai_play.html',
+                           name=name,
+                           rank=rank,
+                           message=URANAI_MESSAGES[rank])
 
 
 if __name__ == '__main__':
